@@ -26,18 +26,23 @@
     });
 
     const items = slides.map((slide, i) => {
-      const zoom = slide.querySelector('[data-gallery-zoom]');
-      const alt = zoom?.querySelector('img')?.alt || '';
-      const describedView = alt.match(/\b(front|side|back|rear|top|bottom) view\b/i)?.[1];
+      const order = Number(slide.dataset.mediaOrder);
+      const color = normalizeColor(slide.dataset.mediaColor);
+      const view = normalizeColor(slide.dataset.mediaView);
+      const hasOrder = /^[0-9]+$/.test(slide.dataset.mediaOrder?.trim() || '') &&
+        Number.isSafeInteger(order) && order > 0;
       return {
         slide,
         thumb: thumbs[i],
         id: slide.dataset.mediaId,
-        color: normalizeColor(slide.dataset.mediaColor),
-        view: normalizeColor(slide.dataset.mediaView || describedView),
-        zoom
+        color,
+        view,
+        order: hasOrder ? order : Infinity,
+        shared: color === '*' || (!color && !view && hasOrder),
+        zoom: slide.querySelector('[data-gallery-zoom]')
       };
-    });
+    }).sort((a, b) => a.order - b.order);
+    if (thumbList) items.forEach(item => thumbList.append(item.thumb));
     let visible = [];
     let active = 0;
     let lastColor;
@@ -104,28 +109,26 @@
     return (variant, chosenColor) => {
       const color = normalizeColor(chosenColor ?? variant?.options[colorIndex]);
       if (color === lastColor) return;
-      const initial = lastColor === undefined;
-      const previousItem = visible[active];
-      const previousView = color ? previousItem?.view : '';
+      const changingColor = lastColor !== undefined && Boolean(color);
+      const previousView = visible[active]?.view;
       lastColor = color;
       if (lightbox?.open) lightbox.close();
 
       visible = items.filter(item => {
-        if (!color || item.color === '*') return true;
+        if (!color || item.shared) return true;
         if (item.color) return item.color === color;
         const colors = assignedColors.get(item.id);
         return !colors || colors.has(color);
       });
-      const featuredId = String(variantMedia[variant?.id]);
-      const featured = visible.find(item => item.id === featuredId);
-      const matchingViews = previousView ? visible.filter(item =>
-        item.zoom && item.view === previousView &&
-        (item.color === color || (!item.color && assignedColors.get(item.id)?.has(color)))
-      ) : [];
-      const matchingImage = matchingViews.includes(featured) ? featured : matchingViews[0];
-      const currentImage = visible.includes(previousItem) ? previousItem : undefined;
-      const selectedImage = initial ? featured : (matchingImage || currentImage);
-      const position = selectedImage ? visible.indexOf(selectedImage) : Math.max(0, Math.min(active, visible.length - 1));
+      const colorImages = visible.filter(item => item.zoom && !item.shared &&
+        (!color || item.color === color || (!item.color && assignedColors.get(item.id)?.has(color)))
+      );
+      const viewImages = changingColor ? colorImages.filter(item => item.view) : [];
+      const firstByOrder = colorImages.find(item => Number.isFinite(item.order));
+      const featured = colorImages.find(item => item.id === String(variantMedia[variant?.id]));
+      const selectedImage = viewImages.find(item => item.view === previousView) ||
+        viewImages[0] || firstByOrder || featured || colorImages[0];
+      const position = selectedImage ? visible.indexOf(selectedImage) : 0;
 
       items.forEach(item => {
         if (item.thumb) item.thumb.hidden = !visible.includes(item);
