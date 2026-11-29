@@ -41,7 +41,6 @@
     let visible = [];
     let active = 0;
     let lastColor;
-    let lastVariantId;
 
     function show(position) {
       active = visible.length ? (position + visible.length) % visible.length : 0;
@@ -104,10 +103,11 @@
 
     return (variant, chosenColor) => {
       const color = normalizeColor(chosenColor ?? variant?.options[colorIndex]);
-      if (color === lastColor && variant?.id === lastVariantId) return;
-      const previousView = color && color !== lastColor ? visible[active]?.view : '';
+      if (color === lastColor) return;
+      const initial = lastColor === undefined;
+      const previousItem = visible[active];
+      const previousView = color ? previousItem?.view : '';
       lastColor = color;
-      lastVariantId = variant?.id;
       if (lightbox?.open) lightbox.close();
 
       visible = items.filter(item => {
@@ -122,34 +122,33 @@
         item.zoom && item.view === previousView &&
         (item.color === color || (!item.color && assignedColors.get(item.id)?.has(color)))
       ) : [];
-      const lead = matchingViews.includes(featured) ? featured : (matchingViews[0] || featured);
-      if (lead) visible = [lead, ...visible.filter(item => item !== lead)];
+      const matchingImage = matchingViews.includes(featured) ? featured : matchingViews[0];
+      const currentImage = visible.includes(previousItem) ? previousItem : undefined;
+      const selectedImage = initial ? featured : (matchingImage || currentImage);
+      const position = selectedImage ? visible.indexOf(selectedImage) : Math.max(0, Math.min(active, visible.length - 1));
 
       items.forEach(item => {
         if (item.thumb) item.thumb.hidden = !visible.includes(item);
       });
       visible.forEach((item, i) => {
-        if (item.thumb) {
-          thumbList.append(item.thumb);
-          item.thumb.setAttribute('aria-label', `${gallery.dataset.viewLabel} ${i + 1}`);
-        }
+        item.thumb?.setAttribute('aria-label', `${gallery.dataset.viewLabel} ${i + 1}`);
       });
       if (stacked) {
-        [...visible].reverse().forEach(item => {
+        const displayOrder = visible.filter((_, index) => index !== position);
+        if (visible[position]) displayOrder.unshift(visible[position]);
+        displayOrder.reverse().forEach(item => {
           if (stage.firstElementChild !== item.slide) stage.prepend(item.slide);
         });
       }
       if (thumbList) {
         thumbList.hidden = visible.length < 2;
-        thumbList.scrollTop = 0;
-        thumbList.scrollLeft = 0;
         gallery.classList.toggle('pdp-gallery--with-thumbnails', visible.length > 1);
       }
       [previous, next, count].forEach(control => {
         if (control) control.hidden = visible.length < 2;
       });
       placeholder.hidden = visible.length > 0;
-      show(0);
+      show(position);
     };
   }
 
