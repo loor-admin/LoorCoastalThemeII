@@ -41,10 +41,15 @@
       {% for media in product.media %}
         {%- assign media_alt = media.alt | split: ' | color:' | first | strip -%}
         {%- assign media_color = '' -%}
+        {%- assign media_view = '' -%}
         {%- if media.alt contains ' | color:' -%}
-          {%- assign media_color = media.alt | split: ' | color:' | last | strip -%}
+          {%- assign media_tags = media.alt | split: ' | color:' | last -%}
+          {%- assign media_color = media_tags | split: ' | view:' | first | strip -%}
+          {%- if media_tags contains ' | view:' -%}
+            {%- assign media_view = media_tags | split: ' | view:' | last | strip -%}
+          {%- endif -%}
         {%- endif -%}
-        <div class="pdp-gallery__slide" data-slide data-media-id="{{ media.id }}" data-media-color="{{ media_color | escape }}"{% if show_gallery_controls and forloop.first == false %} hidden{% endif %}{% if media.media_type == 'external_video' or media.media_type == 'model' %} style="--pdp-media-ratio: {{ media.aspect_ratio | default: media.preview_image.aspect_ratio | default: 1 }}"{% endif %}>
+        <div class="pdp-gallery__slide" data-slide data-media-id="{{ media.id }}" data-media-color="{{ media_color | escape }}" data-media-view="{{ media_view | escape }}"{% if show_gallery_controls and forloop.first == false %} hidden{% endif %}{% if media.media_type == 'external_video' or media.media_type == 'model' %} style="--pdp-media-ratio: {{ media.aspect_ratio | default: media.preview_image.aspect_ratio | default: 1 }}"{% endif %}>
           {% case media.media_type %}
             {% when 'image' %}
               <button type="button" class="pdp-gallery__zoom" data-gallery-zoom="{{ media | image_url: width: 2400 }}" aria-label="Enlarge image{% if media_alt != blank %}: {{ media_alt | escape }}{% endif %}" disabled>

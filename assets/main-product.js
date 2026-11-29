@@ -25,13 +25,19 @@
       assignedColors.get(key).add(color);
     });
 
-    const items = slides.map((slide, i) => ({
-      slide,
-      thumb: thumbs[i],
-      id: slide.dataset.mediaId,
-      color: normalizeColor(slide.dataset.mediaColor),
-      zoom: slide.querySelector('[data-gallery-zoom]')
-    }));
+    const items = slides.map((slide, i) => {
+      const zoom = slide.querySelector('[data-gallery-zoom]');
+      const alt = zoom?.querySelector('img')?.alt || '';
+      const describedView = alt.match(/\b(front|side|back|rear|top|bottom) view\b/i)?.[1];
+      return {
+        slide,
+        thumb: thumbs[i],
+        id: slide.dataset.mediaId,
+        color: normalizeColor(slide.dataset.mediaColor),
+        view: normalizeColor(slide.dataset.mediaView || describedView),
+        zoom
+      };
+    });
     let visible = [];
     let active = 0;
     let lastColor;
@@ -99,6 +105,7 @@
     return (variant, chosenColor) => {
       const color = normalizeColor(chosenColor ?? variant?.options[colorIndex]);
       if (color === lastColor && variant?.id === lastVariantId) return;
+      const previousView = color && color !== lastColor ? visible[active]?.view : '';
       lastColor = color;
       lastVariantId = variant?.id;
       if (lightbox?.open) lightbox.close();
@@ -111,7 +118,12 @@
       });
       const featuredId = String(variantMedia[variant?.id]);
       const featured = visible.find(item => item.id === featuredId);
-      if (featured) visible = [featured, ...visible.filter(item => item !== featured)];
+      const matchingViews = previousView ? visible.filter(item =>
+        item.zoom && item.view === previousView &&
+        (item.color === color || (!item.color && assignedColors.get(item.id)?.has(color)))
+      ) : [];
+      const lead = matchingViews.includes(featured) ? featured : (matchingViews[0] || featured);
+      if (lead) visible = [lead, ...visible.filter(item => item !== lead)];
 
       items.forEach(item => {
         if (item.thumb) item.thumb.hidden = !visible.includes(item);
