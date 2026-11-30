@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "name": "Photta try-on",
+    "settings": [
+      {
+        "type": "text",
+        "id": "photta_publishable_key",
+        "label": "Publishable key",
+        "info": "Enter your Photta storefront key (pk_live_...)."
+      }
+    ]
+  }
+]
