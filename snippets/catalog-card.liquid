@@ -10,11 +10,19 @@
   capture photo_background
     render 'catalog-photo-background', backgrounds: background_map, color: selected_color, fallback: background_fallback
   endcapture
-  assign marked_media = product.metafields.custom.catalog_image.value
+  assign marked_field = product.metafields.custom.catalog_image
+  assign marked_media = marked_field.value
+  if marked_field.type == 'metaobject_reference'
+    assign marked_media = marked_media.catalog_image.value
+  endif
   if marked_media.media_type == 'image'
     assign marked_photo = marked_media.preview_image
   endif
-  assign variant_media = selected_variant.metafields.custom.catalog_image.value
+  assign variant_field = selected_variant.metafields.custom.catalog_image
+  assign variant_media = variant_field.value
+  if variant_field.type == 'metaobject_reference'
+    assign variant_media = variant_media.catalog_image.value
+  endif
   assign photo = marked_photo | default: selected_variant.featured_image | default: product.featured_image
   if variant_media.media_type == 'image' and variant_media.preview_image != blank
     assign photo = variant_media.preview_image
@@ -89,7 +97,11 @@
                 endif
               endfor
             endif
-            assign swatch_media = swatch_variant.metafields.custom.catalog_image.value
+            assign swatch_field = swatch_variant.metafields.custom.catalog_image
+            assign swatch_media = swatch_field.value
+            if swatch_field.type == 'metaobject_reference'
+              assign swatch_media = swatch_media.catalog_image.value
+            endif
             assign color_photo = marked_photo | default: swatch_variant.featured_image | default: product.featured_image
             if swatch_media.media_type == 'image' and swatch_media.preview_image != blank
               assign color_photo = swatch_media.preview_image
