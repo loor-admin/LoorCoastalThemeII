@@ -10,7 +10,15 @@
   capture photo_background
     render 'catalog-photo-background', backgrounds: background_map, color: selected_color, fallback: background_fallback
   endcapture
-  assign photo = selected_variant.featured_image | default: product.featured_image
+  assign marked_media = product.metafields.custom.catalog_image.value
+  if marked_media.media_type == 'image'
+    assign marked_photo = marked_media.preview_image
+  endif
+  assign variant_media = selected_variant.metafields.custom.catalog_image.value
+  assign photo = marked_photo | default: selected_variant.featured_image | default: product.featured_image
+  if variant_media.media_type == 'image' and variant_media.preview_image != blank
+    assign photo = variant_media.preview_image
+  endif
   assign photo_alt = photo.alt | split: ' | ' | first | default: product.title
   assign product_url = selected_variant.url | default: product.url
   assign badge_collection = product.collections | reject: 'id', collection.id | first
@@ -62,8 +70,14 @@
       <div class="catalog-swatches" role="group" aria-label="Color options">
         {% for value in option.values %}
           {% liquid
+            assign is_active_color = false
+            if selected_variant.options[color_index] == value.name
+              assign is_active_color = true
+            endif
             assign swatch_variant = value.variant
-            if swatch_variant.available != true and value.product_url == blank
+            if is_active_color and value.product_url == blank
+              assign swatch_variant = selected_variant
+            elsif swatch_variant.available != true and value.product_url == blank
               for candidate in product.variants
                 if candidate.options[color_index] == value.name
                   if swatch_variant == blank or candidate.available
@@ -75,11 +89,15 @@
                 endif
               endfor
             endif
-            assign color_photo = swatch_variant.featured_image | default: product.featured_image
+            assign swatch_media = swatch_variant.metafields.custom.catalog_image.value
+            assign color_photo = marked_photo | default: swatch_variant.featured_image | default: product.featured_image
+            if swatch_media.media_type == 'image' and swatch_media.preview_image != blank
+              assign color_photo = swatch_media.preview_image
+            endif
             assign color_alt = color_photo.alt | split: ' | ' | first | default: product.title
             assign color_url = value.product_url | default: swatch_variant.url | default: product.url
           %}
-          <a class="catalog-swatch" href="{{ color_url | escape }}" aria-label="{{ value.name | escape }}" title="{{ value.name | escape }}" aria-current="{% if selected_variant.options[color_index] == value.name %}true{% else %}false{% endif %}"
+          <a class="catalog-swatch" href="{{ color_url | escape }}" aria-label="{{ value.name | escape }}" title="{{ value.name | escape }}" aria-current="{{ is_active_color }}"
             {% if forloop.index > 4 %}data-extra-swatch hidden{% endif %}
             {% if swatch_variant and value.product_url == blank %}
               data-swatch data-price="{{ swatch_variant.price | money | escape }}"

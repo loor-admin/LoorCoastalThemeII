@@ -4,6 +4,8 @@ Shopify Online Store 2.0 theme based on the supplied Figma storefront. Upload th
 
 ## Catalog setup
 
+- To choose a card photo, create a **Catalog image** metafield with namespace and key `custom.catalog_image` under **Products**. Choose a single **File** reference and restrict it to images. Select the photo on each product. For color-specific photos, create the same definition under **Variants** and select the photo on each variant that needs an override. The card and Quick View use the variant's marked image first, then the product's marked image, the variant's assigned image, and the product's featured image.
+
 - Enable **Product type** and the desired product category or product metafield filters in Shopify Search & Discovery. Set the collection’s default sort to **Manually** if it should open on **Featured**.
 - Create a storefront-readable **Catalog color pairing** metaobject definition with type `catalog_color_pairing`. Add a required single-line text field with key `color` and a required Color field with key `complementary_color`. Use Color as the entry display name.
 - Create one entry per color. For a **Rose Gold** entry, set its handle to `rose-gold`, **Color** to `Rose Gold`, and **Complementary color** to the desired background hex, such as `#f4e7e4`. Set the product’s Color or Colour option value to `Rose Gold`. Keep entries active if the definition supports drafts. The catalog looks up the entry by the handleized variant color and checks that the names match, ignoring case and surrounding whitespace.
