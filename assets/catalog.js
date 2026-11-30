@@ -55,8 +55,14 @@ class CoastalCatalog extends HTMLElement {
 
   selectSwatch(swatch) {
     const card = swatch.closest('.catalog-card');
+    const media = card.querySelector('.catalog-media');
+    if (swatch.dataset.photoBackground) {
+      media.style.setProperty('--catalog-photo-background', swatch.dataset.photoBackground);
+    } else {
+      media.style.removeProperty('--catalog-photo-background');
+    }
     if (swatch.dataset.image) {
-      const mediaLink = card.querySelector('.catalog-media > a');
+      const mediaLink = media.querySelector(':scope > a');
       const image = mediaLink.querySelector('img') || document.createElement('img');
       image.removeAttribute('srcset');
       image.src = swatch.dataset.image;

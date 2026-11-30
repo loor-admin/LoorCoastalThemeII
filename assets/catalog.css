@@ -71,13 +71,28 @@
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .catalog-media {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 4 / 5;
-  background: var(--catalog-photo-background, #e2e2e1);
+  background-color: var(--catalog-photo-background, #e2e2e1);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgb(255 255 255 / 25%), transparent 64%),
+    radial-gradient(ellipse at 100% 100%, rgb(0 0 0 / 12%), transparent 68%);
   border-radius: 2px;
   overflow: hidden;
 }
 
-.catalog-media > a { display: block; width: 100%; height: 100%; }
+.catalog-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("catalog-paper-grain.png") repeat;
+  background-size: 192px 192px;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.catalog-media > a { position: relative; display: block; width: 100%; height: 100%; }
 .catalog-media > a:focus-visible { outline-offset: -3px; }
 .catalog-media > a > :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
 .catalog-heart, .catalog-quick { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; }

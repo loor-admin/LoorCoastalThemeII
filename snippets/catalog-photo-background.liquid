@@ -1,0 +1,31 @@
+{%- liquid
+  assign valid_hex = false
+  if color != blank
+    assign color_handle = color | handleize
+    assign pairing = metaobjects.catalog_color_pairing[color_handle]
+    assign variant_color = color | strip | downcase
+    assign pairing_color = pairing.color.value | strip | downcase
+    if pairing_color == variant_color and pairing.complementary_color.type == 'color'
+      assign complementary_color = pairing.complementary_color.value
+    endif
+    assign hex = backgrounds[color] | strip | downcase
+  endif
+  assign prefix = hex | slice: 0, 1
+  if hex.size == 7 and prefix == '#'
+    assign remainder = hex | slice: 1, 6
+    assign digits = '0123456789abcdef' | split: ''
+    for digit in digits
+      assign remainder = remainder | remove: digit
+    endfor
+    if remainder == empty
+      assign valid_hex = true
+    endif
+  endif
+  if complementary_color != blank
+    echo complementary_color
+  elsif valid_hex
+    echo hex
+  elsif fallback.type == 'color'
+    echo fallback.value
+  endif
+-%}

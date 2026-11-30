@@ -1,5 +1,15 @@
 {%- liquid
   assign selected_variant = product.selected_or_first_available_variant
+  assign background_map = product.metafields.custom.catalog_image_backgrounds.value
+  assign background_fallback = product.metafields.custom.catalog_image_background
+  assign color_option = product.options_by_name['Color'] | default: product.options_by_name['Colour']
+  assign color_index = color_option.position | minus: 1
+  if color_option
+    assign selected_color = selected_variant.options[color_index]
+  endif
+  capture photo_background
+    render 'catalog-photo-background', backgrounds: background_map, color: selected_color, fallback: background_fallback
+  endcapture
   assign photo = selected_variant.featured_image | default: product.featured_image
   assign photo_alt = photo.alt | split: ' | ' | first | default: product.title
   assign product_url = selected_variant.url | default: product.url
@@ -19,7 +29,7 @@
   endif
 -%}
 <article class="catalog-card" data-product-id="{{ product.id }}" data-description="{{ product.description | strip_html | truncatewords: 45 | escape }}">
-  <div class="catalog-media"{% if product.metafields.custom.catalog_image_background.type == 'color' %} style="--catalog-photo-background: {{ product.metafields.custom.catalog_image_background.value }}"{% endif %}>
+  <div class="catalog-media"{% if photo_background != blank %} style="--catalog-photo-background: {{ photo_background | escape }}"{% endif %}>
     <a href="{{ product_url | escape }}" data-product-link aria-label="{{ product.title | escape }}">
       {% if photo %}
         {{ photo | image_url: width: 960 | image_tag: widths: '360, 480, 720, 960', sizes: '(max-width: 479px) 94vw, (max-width: 899px) 46vw, (max-width: 1536px) 31vw, 464px', alt: photo_alt, loading: 'lazy' }}
@@ -73,6 +83,7 @@
             {% if forloop.index > 4 %}data-extra-swatch hidden{% endif %}
             {% if swatch_variant and value.product_url == blank %}
               data-swatch data-price="{{ swatch_variant.price | money | escape }}"
+              data-photo-background="{% render 'catalog-photo-background', backgrounds: background_map, color: value.name, fallback: background_fallback %}"
               data-compare="{% if swatch_variant.compare_at_price > swatch_variant.price %}{{ swatch_variant.compare_at_price | money | escape }}{% endif %}"
               {% if color_photo %}data-image="{{ color_photo | image_url: width: 960 }}" data-alt="{{ color_alt | escape }}"{% endif %}
             {% endif %}
