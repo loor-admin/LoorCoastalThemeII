@@ -1,0 +1,91 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign photo = selected_variant.featured_image | default: product.featured_image
+  assign photo_alt = photo.alt | split: ' | ' | first | default: product.title
+  assign product_url = selected_variant.url | default: product.url
+  assign badge_collection = product.collections | reject: 'id', collection.id | first
+  assign badge = product.metafields.custom.badge.value | default: badge_collection.title
+  assign shape = product.metafields.custom.frame_shape.value | default: product.type
+  assign fit = product.metafields.custom.fit.value
+  if fit == blank
+    for entry in product.metafields.custom.product_badges.value
+      assign label = entry.label.value | default: entry.title.value
+      assign size = label | downcase | strip
+      if size == 'small' or size == 'standard' or size == 'large'
+        assign fit = label
+        break
+      endif
+    endfor
+  endif
+-%}
+<article class="catalog-card" data-product-id="{{ product.id }}" data-description="{{ product.description | strip_html | truncatewords: 45 | escape }}">
+  <div class="catalog-media"{% if product.metafields.custom.catalog_image_background.type == 'color' %} style="--catalog-photo-background: {{ product.metafields.custom.catalog_image_background.value }}"{% endif %}>
+    <a href="{{ product_url | escape }}" data-product-link aria-label="{{ product.title | escape }}">
+      {% if photo %}
+        {{ photo | image_url: width: 960 | image_tag: widths: '360, 480, 720, 960', sizes: '(max-width: 479px) 94vw, (max-width: 899px) 46vw, (max-width: 1536px) 31vw, 464px', alt: photo_alt, loading: 'lazy' }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {% endif %}
+    </a>
+    {% if badge != blank %}<span class="catalog-badge">{{ badge | escape }}</span>{% endif %}
+    <button class="catalog-heart" type="button" data-favorite aria-pressed="false" aria-label="Favorite {{ product.title | escape }}">
+      {% render 'catalog-icon', icon: 'heart' %}
+    </button>
+    <button class="catalog-quick" type="button" data-quick-view aria-haspopup="dialog">
+      {% render 'catalog-icon', icon: 'eye' %} Quick view
+    </button>
+  </div>
+  <div class="catalog-card-heading">
+    <h2><a href="{{ product_url | escape }}" data-product-link>{{ product.title | escape }}</a></h2>
+    <p class="catalog-prices">
+      <strong data-card-price>{{ selected_variant.price | money }}</strong>
+      <s data-card-compare{% unless selected_variant.compare_at_price > selected_variant.price %} hidden{% endunless %}>{% if selected_variant.compare_at_price > selected_variant.price %}{{ selected_variant.compare_at_price | money }}{% endif %}</s>
+    </p>
+  </div>
+  {% if shape != blank or fit != blank %}
+    <p class="catalog-caption">{{ shape | escape }}{% if shape != blank and fit != blank %} · {% endif %}{{ fit | escape }}</p>
+  {% endif %}
+  {% for option in product.options_with_values %}
+    {% assign option_name = option.name | downcase | strip %}
+    {% if option_name == 'color' or option_name == 'colour' %}
+      {% assign color_index = forloop.index0 %}
+      <div class="catalog-swatches" role="group" aria-label="Color options">
+        {% for value in option.values %}
+          {% liquid
+            assign swatch_variant = value.variant
+            if swatch_variant.available != true and value.product_url == blank
+              for candidate in product.variants
+                if candidate.options[color_index] == value.name
+                  if swatch_variant == blank or candidate.available
+                    assign swatch_variant = candidate
+                  endif
+                  if candidate.available
+                    break
+                  endif
+                endif
+              endfor
+            endif
+            assign color_photo = swatch_variant.featured_image | default: product.featured_image
+            assign color_alt = color_photo.alt | split: ' | ' | first | default: product.title
+            assign color_url = value.product_url | default: swatch_variant.url | default: product.url
+          %}
+          <a class="catalog-swatch" href="{{ color_url | escape }}" aria-label="{{ value.name | escape }}" title="{{ value.name | escape }}" aria-current="{% if selected_variant.options[color_index] == value.name %}true{% else %}false{% endif %}"
+            {% if forloop.index > 4 %}data-extra-swatch hidden{% endif %}
+            {% if swatch_variant and value.product_url == blank %}
+              data-swatch data-price="{{ swatch_variant.price | money | escape }}"
+              data-compare="{% if swatch_variant.compare_at_price > swatch_variant.price %}{{ swatch_variant.compare_at_price | money | escape }}{% endif %}"
+              {% if color_photo %}data-image="{{ color_photo | image_url: width: 960 }}" data-alt="{{ color_alt | escape }}"{% endif %}
+            {% endif %}
+            {% if value.swatch.color %}style="--swatch-color: {{ value.swatch.color }}"{% endif %}>
+            {% if value.swatch.image %}{{ value.swatch.image | image_url: width: 48 | image_tag: alt: '', loading: 'lazy' }}{% endif %}
+          </a>
+        {% endfor %}
+        {% if option.values.size > 4 %}
+          {% assign remaining = option.values.size | minus: 4 %}
+          <button type="button" data-more-colors aria-label="Show {{ remaining }} more colors" aria-expanded="false">+{{ remaining }}</button>
+        {% endif %}
+      </div>
+      {% break %}
+    {% endif %}
+  {% endfor %}
+</article>

@@ -1,0 +1,102 @@
+{{ 'catalog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'catalog.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign type_filter = collection.filters | where: 'param_name', 'filter.p.product_type' | first
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<coastal-catalog class="catalog" data-account-url="{{ routes.account_login_url }}" {% if customer %}data-signed-in data-favorites-url="{{ section.settings.favorites_url | escape }}"{% endif %}>
+  <h1 class="catalog-title">{{ collection.title | escape }}</h1>
+  <nav class="catalog-tabs" aria-label="Product types">
+    <a href="{{ type_filter.url_to_remove | default: collection.url | escape }}"{% if type_filter.active_values == blank %} aria-current="true"{% endif %}>All</a>
+    {% for value in type_filter.values %}
+      <a href="{{ value.url_to_add | escape }}" data-type-filter data-name="{{ value.param_name | escape }}" data-value="{{ value.value | escape }}"{% if value.active %} aria-current="true"{% endif %}>{{ value.label | escape }}</a>
+    {% endfor %}
+  </nav>
+  <div class="catalog-toolbar">
+    <button type="button" data-open-filters aria-haspopup="dialog">
+      {% render 'catalog-icon', icon: 'filters' %} Filters
+    </button>
+    <p>{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</p>
+    <label class="catalog-sort">
+      <span>Sort by</span>
+      <select data-catalog-sort>
+        {% for option in collection.sort_options %}
+          <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{% if option.value == 'manual' %}Featured{% else %}{{ option.name | escape }}{% endif %}</option>
+        {% endfor %}
+      </select>
+      {% render 'catalog-icon', icon: 'chevron' %}
+    </label>
+  </div>
+  <p class="catalog-status" data-favorites-status role="status"></p>
+
+  <dialog class="catalog-drawer" data-filter-dialog aria-labelledby="CatalogFilters-{{ section.id }}">
+    <div class="catalog-dialog-heading">
+      <h2 id="CatalogFilters-{{ section.id }}">Filters</h2>
+      <form method="dialog"><button aria-label="Close filters">{% render 'catalog-icon', icon: 'close' %}</button></form>
+    </div>
+    {% assign has_category_filters = false %}
+    {% for filter in collection.filters %}
+      {% if filter.param_name contains 'filter.p.m.' or filter.param_name contains 'filter.p.t.shopify.' or filter.param_name == 'filter.p.category' %}
+        {% assign has_category_filters = true %}
+        <fieldset>
+          <legend>{{ filter.label | escape }}</legend>
+          <ul>
+            {% for value in filter.values %}
+              <li>
+                {% if value.active or value.count > 0 %}
+                  <a href="{% if value.active %}{{ value.url_to_remove | escape }}{% else %}{{ value.url_to_add | escape }}{% endif %}"{% if value.active %} aria-current="true"{% endif %}>{{ value.label | escape }} ({{ value.count }})</a>
+                {% else %}
+                  <span>{{ value.label | escape }} (0)</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </fieldset>
+      {% endif %}
+    {% endfor %}
+    {% unless has_category_filters %}<p>No category filters are available.</p>{% endunless %}
+  </dialog>
+
+  {% paginate collection.products by 24 %}
+    <div class="catalog-grid">
+      {% for product in collection.products %}
+        {% render 'catalog-card', product: product, collection: collection %}
+      {% else %}
+        <p>No products match these filters.</p>
+      {% endfor %}
+    </div>
+    {% if paginate.pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Catalog pages">{{ paginate | default_pagination }}</nav>
+    {% endif %}
+  {% endpaginate %}
+
+  <dialog class="catalog-quick-dialog" data-quick-dialog aria-labelledby="QuickView-{{ section.id }}">
+    <div class="catalog-dialog-heading">
+      <h2 id="QuickView-{{ section.id }}" data-quick-title></h2>
+      <form method="dialog"><button aria-label="Close quick view">{% render 'catalog-icon', icon: 'close' %}</button></form>
+    </div>
+    <div class="catalog-quick-content">
+      <img data-quick-image width="600" height="750" alt="" hidden>
+      <div>
+        <p class="catalog-prices"><strong data-quick-price></strong> <s data-quick-compare hidden></s></p>
+        <p data-quick-description></p>
+        <a class="button dark" data-quick-link>View product</a>
+      </div>
+    </div>
+  </dialog>
+</coastal-catalog>
+
+{% schema %}
+{
+  "name": "Catalog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "favorites_url",
+      "label": "Favorites app proxy path",
+      "info": "Enter the storefront path supplied by your account favorites app."
+    }
+  ]
+}
+{% endschema %}

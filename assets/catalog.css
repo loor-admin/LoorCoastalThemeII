@@ -1,0 +1,129 @@
+.catalog {
+  display: block;
+  padding-bottom: 64px;
+  --catalog-muted: #646563;
+  --catalog-rule: #15274430;
+}
+
+.catalog button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.catalog :focus-visible { outline: 2px solid #152744; outline-offset: 3px; }
+.catalog [hidden] { display: none !important; }
+.catalog-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.catalog-tabs {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--catalog-rule);
+  padding-inline: max(3%, calc((100% - 1440px) / 2));
+}
+
+.catalog-tabs a {
+  flex: none;
+  padding: 18px 2px 14px;
+  border-bottom: 2px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.catalog-tabs a[aria-current="true"] { border-bottom-color: #f1645f; }
+.catalog-tabs a:focus-visible { outline-offset: -3px; }
+
+.catalog-toolbar, .catalog-grid, .catalog-pagination, .catalog-status {
+  width: min(94%, 1440px);
+  margin-inline: auto;
+}
+
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 65px;
+  font-size: 13px;
+}
+
+.catalog-toolbar button, .catalog-dialog-heading button, .catalog-swatches button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.catalog-toolbar button { justify-self: start; min-height: 44px; }
+.catalog-toolbar p { margin: 0; color: var(--catalog-muted); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+.catalog-sort { display: flex; align-items: center; justify-self: end; position: relative; gap: 8px; }
+.catalog-sort span { color: var(--catalog-muted); }
+.catalog-sort select { appearance: none; border: 0; background: transparent; padding: 10px 19px 10px 2px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.catalog-sort svg { position: absolute; right: 0; width: 14px; pointer-events: none; }
+.catalog-status:empty { display: none; }
+
+.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.catalog-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--catalog-photo-background, #fff);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.catalog-media > a { display: block; width: 100%; height: 100%; }
+.catalog-media > a:focus-visible { outline-offset: -3px; }
+.catalog-media > a > :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
+.catalog-heart, .catalog-quick { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; }
+.catalog-heart { right: 12px; top: 12px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 2px 9px #0002; }
+.catalog-heart[aria-pressed="true"] svg { fill: #f1645f; }
+.catalog button.catalog-quick { inset: auto 16px 16px; min-height: 44px; gap: 8px; background: #f7f3ea; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; }
+.catalog-badge { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 72px); padding: 6px 9px; background: #f7f3ea; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
+.catalog-card-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 13px; }
+.catalog-card-heading h2, .catalog-prices { margin: 0; font-size: 15px; }
+.catalog-prices { display: flex; align-items: baseline; gap: 8px; }
+.catalog-prices s, .catalog-caption { color: var(--catalog-muted); }
+.catalog-caption { margin: 5px 0 0; font-size: 12px; }
+.catalog-swatches { display: flex; align-items: center; flex-wrap: wrap; margin: 4px 0 0 -4px; }
+.catalog-swatch { display: grid; place-items: center; position: relative; width: 24px; height: 28px; }
+.catalog-swatch::before, .catalog-swatch img { grid-area: 1 / 1; width: 12px; height: 12px; border-radius: 50%; }
+.catalog-swatch::before { content: ""; background: var(--swatch-color, #ddd9d2); box-shadow: inset 0 0 0 1px #15274433; }
+.catalog-swatch img { position: relative; object-fit: cover; }
+.catalog-swatch[aria-current="true"]::before { outline: 1px solid #152744; outline-offset: 2px; }
+.catalog .catalog-swatches button { padding: 4px; color: var(--catalog-muted); font-size: 12px; }
+.catalog-pagination { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+
+.catalog dialog { color: inherit; background: #f7f3ea; border: 0; padding: 24px; }
+.catalog dialog::backdrop { background: #15274488; }
+body:has(.catalog dialog[open]) { overflow: hidden; }
+.catalog dialog.catalog-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(390px, 92vw); height: 100%; max-height: none; }
+.catalog-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.catalog-dialog-heading h2 { margin: 0; }
+.catalog-dialog-heading button { width: 44px; height: 44px; }
+.catalog-drawer fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+.catalog-drawer legend { font-weight: 700; }
+.catalog-drawer ul { list-style: none; margin: 4px 0; padding: 0; }
+.catalog-drawer li > * { display: block; padding: 6px 0; }
+.catalog-drawer li span { color: var(--catalog-muted); }
+.catalog-drawer a[aria-current="true"] { text-decoration: underline; font-weight: 700; }
+.catalog-quick-dialog { width: min(720px, 92vw); max-height: 86vh; }
+.catalog-quick-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; }
+.catalog-quick-content img { width: 100%; height: auto; max-height: 48vh; object-fit: contain; }
+
+@media (max-width: 899px) {
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 479px) {
+  .catalog-grid, .catalog-quick-content { grid-template-columns: minmax(0, 1fr); }
+  .catalog-toolbar { gap: 6px; }
+  .catalog-sort span { font-size: 11px; }
+  .catalog-sort select { max-width: 106px; text-overflow: ellipsis; }
+}
