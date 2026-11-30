@@ -4,8 +4,9 @@
 {%- liquid
   assign type_filter = collection.filters | where: 'param_name', 'filter.p.product_type' | first
   assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign default_background = metaobjects.catalog_media_defaults['default'].background_color
 -%}
-<coastal-catalog class="catalog" data-account-url="{{ routes.account_login_url }}" {% if customer %}data-signed-in data-favorites-url="{{ section.settings.favorites_url | escape }}"{% endif %}>
+<coastal-catalog class="catalog" data-account-url="{{ routes.account_login_url }}" {% if customer %}data-signed-in data-favorites-url="{{ section.settings.favorites_url | escape }}"{% endif %}{% if default_background.type == 'color' and default_background.value != blank %} style="--catalog-default-photo-background: {{ default_background.value | escape }}"{% endif %}>
   <h1 class="catalog-title">{{ collection.title | escape }}</h1>
   <nav class="catalog-tabs" aria-label="Product types">
     <a href="{{ type_filter.url_to_remove | default: collection.url | escape }}"{% if type_filter.active_values == blank %} aria-current="true"{% endif %}>All</a>
