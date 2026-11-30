@@ -72,7 +72,7 @@
 .catalog-media {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: var(--catalog-photo-background, #fff);
+  background: var(--catalog-photo-background, #e2e2e1);
   border-radius: 2px;
   overflow: hidden;
 }
