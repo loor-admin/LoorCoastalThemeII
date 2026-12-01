@@ -1,0 +1,408 @@
+{
+  "settings_schema": {
+    "brand_identity": {
+      "name": "Brand Identity & Global Styling",
+      "settings": {
+        "brand_primary_color": {
+          "label": "Primary color"
+        },
+        "brand_secondary_color": {
+          "label": "Secondary color"
+        },
+        "brand_accent_color": {
+          "label": "Accent color"
+        },
+        "heading_font": {
+          "label": "Heading font"
+        },
+        "body_font": {
+          "label": "Body font"
+        },
+        "brand_logo_mark": {
+          "label": "Logo mark",
+          "info": "Used in compact placements. Falls back to the wordmark or shop name."
+        },
+        "brand_wordmark": {
+          "label": "Wordmark",
+          "info": "Used in the main header. The shop name appears when no wordmark is set."
+        },
+        "brand_inverted_logo": {
+          "label": "Logo for dark backgrounds",
+          "info": "Used on dark headers when selected. Falls back to the wordmark."
+        },
+        "brand_logo_width": {
+          "label": "Logo width",
+          "unit": "px"
+        },
+        "brand_favicon": {
+          "label": "Browser tab icon",
+          "info": "Use a square image. The logo mark can be used if this is empty."
+        },
+        "global_border_radius": {
+          "label": "Corner radius",
+          "unit": "px"
+        },
+        "global_button_style": {
+          "label": "Button style",
+          "options": {
+            "solid": "Solid",
+            "outline": "Outline"
+          }
+        }
+      },
+      "headers": {
+        "colors": "Brand colors",
+        "type": "Typography",
+        "logos": "Logos and favicon",
+        "controls": "Corners and buttons"
+      }
+    },
+    "announcements": {
+      "name": "Top Announcement Bar & Active Campaigns",
+      "settings": {
+        "announcement_enabled": {
+          "label": "Show announcement bar"
+        },
+        "announcement_rotation_seconds": {
+          "label": "Time between messages",
+          "info": "Applies when at least two messages are filled in.",
+          "unit": "sec"
+        },
+        "announcement_text_1": {
+          "label": "Message",
+          "info": "Optional. Use [amount] to insert the INR free-shipping minimum. Empty messages are skipped.",
+          "placeholder": "Free shipping from ₹[amount]"
+        },
+        "announcement_link_1": {
+          "label": "Message link",
+          "info": "Optional. Without a link, the message appears as plain text."
+        },
+        "announcement_text_2": {
+          "label": "Message",
+          "info": "Optional. Use [amount] to insert the INR free-shipping minimum. Empty messages are skipped.",
+          "placeholder": "Free shipping from ₹[amount]"
+        },
+        "announcement_link_2": {
+          "label": "Message link",
+          "info": "Optional. Without a link, the message appears as plain text."
+        },
+        "announcement_text_3": {
+          "label": "Message",
+          "info": "Optional. Use [amount] to insert the INR free-shipping minimum. Empty messages are skipped.",
+          "placeholder": "Free shipping from ₹[amount]"
+        },
+        "announcement_link_3": {
+          "label": "Message link",
+          "info": "Optional. Without a link, the message appears as plain text."
+        },
+        "campaign_badge_label": {
+          "label": "Badge label",
+          "info": "Clear the label to hide the badge."
+        },
+        "campaign_badge_background": {
+          "label": "Badge background"
+        },
+        "campaign_badge_text_color": {
+          "label": "Badge text color"
+        }
+      },
+      "headers": {
+        "message_1": "Message 1",
+        "message_2": "Message 2",
+        "message_3": "Message 3",
+        "badge": "Campaign badge"
+      }
+    },
+    "promotions": {
+      "name": "Promotions, Shipping & India Checkout Nudges",
+      "settings": {
+        "free_shipping_minimum_inr": {
+          "label": "Free-shipping minimum in INR",
+          "info": "Enter the amount in rupees without ₹ or commas. Used in the announcement bar and cart progress. Match your Shopify shipping rule. Enter 0 to suppress threshold messaging."
+        },
+        "free_shipping_progress_copy": {
+          "label": "Progress message",
+          "info": "Keep [amount] where the remaining amount should appear. The cart inserts the number."
+        },
+        "free_shipping_unlocked_copy": {
+          "label": "Unlocked message",
+          "info": "Shown when the INR cart reaches the minimum."
+        },
+        "prepaid_incentive_enabled": {
+          "label": "Show prepaid incentive",
+          "info": "Turn on after configuring the matching checkout offer."
+        },
+        "prepaid_incentive_label": {
+          "label": "Incentive label"
+        },
+        "prepaid_incentive_subtext": {
+          "label": "Incentive details"
+        },
+        "cart_upsell_heading": {
+          "label": "Recommendations heading"
+        },
+        "cart_upsell_collection": {
+          "label": "Fallback collection",
+          "info": "Used when there are no eligible products in the shop recommendation collection. The drawer hides recommendations when neither collection has eligible products."
+        },
+        "cart_upsell_max_items": {
+          "label": "Maximum products"
+        }
+      },
+      "headers": {
+        "shipping": "Free shipping",
+        "prepaid": "Prepaid incentive",
+        "recommendations": "Cart drawer recommendations"
+      }
+    },
+    "trust": {
+      "name": "Trust Badges, Guarantees & Return Defaults",
+      "settings": {
+        "guarantee_headline": {
+          "label": "Guarantee headline",
+          "info": "Appears in guarantee messaging when filled in.",
+          "placeholder": "Enter your approved guarantee headline"
+        },
+        "guarantee_subcopy": {
+          "label": "Guarantee details",
+          "info": "Use your approved terms. Leave empty to omit the details."
+        },
+        "return_window_days": {
+          "label": "Return or exchange window in days",
+          "info": "Use a whole number matching your published policy. The return badge can insert it using [days]."
+        },
+        "dispatch_delivery_copy": {
+          "label": "Dispatch and delivery estimate",
+          "info": "Enter an approved India delivery estimate. Leave empty to omit it.",
+          "placeholder": "Dispatches in 24 hrs • Delivers in 2–4 business days"
+        },
+        "trust_icon_1": {
+          "label": "Built-in icon",
+          "options": {
+            "upi": "UPI",
+            "uv": "UV protection",
+            "warranty": "Warranty",
+            "returns": "Returns",
+            "none": "No icon"
+          }
+        },
+        "trust_image_1": {
+          "label": "Custom icon",
+          "info": "Overrides the built-in icon when selected."
+        },
+        "trust_label_1": {
+          "label": "Badge label",
+          "info": "Confirm this claim before entering a label. Leave empty to hide this badge.",
+          "placeholder": "UPI Accepted"
+        },
+        "trust_icon_2": {
+          "label": "Built-in icon",
+          "options": {
+            "upi": "UPI",
+            "uv": "UV protection",
+            "warranty": "Warranty",
+            "returns": "Returns",
+            "none": "No icon"
+          }
+        },
+        "trust_image_2": {
+          "label": "Custom icon",
+          "info": "Overrides the built-in icon when selected."
+        },
+        "trust_label_2": {
+          "label": "Badge label",
+          "info": "Confirm this claim before entering a label. Leave empty to hide this badge.",
+          "placeholder": "UV400 Polarized"
+        },
+        "trust_icon_3": {
+          "label": "Built-in icon",
+          "options": {
+            "upi": "UPI",
+            "uv": "UV protection",
+            "warranty": "Warranty",
+            "returns": "Returns",
+            "none": "No icon"
+          }
+        },
+        "trust_image_3": {
+          "label": "Custom icon",
+          "info": "Overrides the built-in icon when selected."
+        },
+        "trust_label_3": {
+          "label": "Badge label",
+          "info": "Confirm this claim before entering a label. Leave empty to hide this badge.",
+          "placeholder": "1-Year Warranty"
+        },
+        "trust_icon_4": {
+          "label": "Built-in icon",
+          "options": {
+            "upi": "UPI",
+            "uv": "UV protection",
+            "warranty": "Warranty",
+            "returns": "Returns",
+            "none": "No icon"
+          }
+        },
+        "trust_image_4": {
+          "label": "Custom icon",
+          "info": "Overrides the built-in icon when selected."
+        },
+        "trust_label_4": {
+          "label": "Badge label",
+          "info": "Use [days] to insert the return window. Leave empty to hide this badge.",
+          "placeholder": "Easy [days]-Day Returns"
+        }
+      },
+      "headers": {
+        "policies": "Guarantee, returns and delivery",
+        "badge_1": "Trust badge 1",
+        "badge_2": "Trust badge 2",
+        "badge_3": "Trust badge 3",
+        "badge_4": "Trust badge 4"
+      }
+    },
+    "eyewear": {
+      "name": "Product & Eyewear Fallback Defaults",
+      "settings": {
+        "fallback_frame_warranty": {
+          "label": "Frame warranty label",
+          "info": "Used when the product has no warranty label. Leave empty to omit it.",
+          "placeholder": "1-Year Frame & Lens Warranty"
+        },
+        "fallback_lens_protection": {
+          "label": "Lens protection label",
+          "info": "Used when the product has no lens protection label. Leave empty to omit it.",
+          "placeholder": "UV400 Polarized • Anti-Fog"
+        },
+        "fallback_box_contents": {
+          "label": "What's in the box",
+          "info": "Used when the product has no box contents summary. Leave empty to omit it.",
+          "placeholder": "Includes a hard-shell case and microfiber cloth"
+        },
+        "fallback_fit_guide": {
+          "label": "Size & Fit Guide page",
+          "info": "Used when the product has no fit guide. The link is omitted when neither guide is available."
+        },
+        "swatch_display_style": {
+          "label": "Swatch style",
+          "info": "The option name appears when the selected color or image is missing.",
+          "options": {
+            "color_hex": "Color hex",
+            "variant_image": "Variant image",
+            "pill_text": "Pill text"
+          }
+        },
+        "virtual_try_on_enabled": {
+          "label": "Show Virtual Try-On button",
+          "info": "Enable once your try-on integration and applicable products are configured."
+        },
+        "virtual_try_on_label": {
+          "label": "Try-on button label"
+        },
+        "photta_publishable_key": {
+          "label": "Photta publishable key",
+          "info": "Enter your Photta storefront key (pk_live_...). Leave empty when Photta is unconfigured."
+        }
+      },
+      "headers": {
+        "fallbacks": "Product details",
+        "try_on": "Virtual Try-On"
+      }
+    },
+    "support": {
+      "name": "Customer Support & Social Proof",
+      "settings": {
+        "customer_care_email": {
+          "label": "Care email",
+          "info": "Leave empty to hide the email link."
+        },
+        "customer_care_phone": {
+          "label": "Care phone",
+          "info": "Include +91 for Indian numbers. Leave empty to hide the phone link."
+        },
+        "whatsapp_support_number": {
+          "label": "WhatsApp number",
+          "info": "Use an international number with country code, for example +91. Used when a WhatsApp link is missing."
+        },
+        "whatsapp_support_url": {
+          "label": "WhatsApp chat link",
+          "info": "Optional. A configured link takes priority over the number."
+        },
+        "support_hours": {
+          "label": "Support hours",
+          "info": "Shown with support contact details when filled in.",
+          "placeholder": "Mon–Sat, 10:00 AM – 6:00 PM IST"
+        },
+        "whatsapp_chat_enabled": {
+          "label": "Show floating WhatsApp button",
+          "info": "The button appears once a WhatsApp number or link is available."
+        },
+        "whatsapp_prefilled_message": {
+          "label": "Prefilled message",
+          "info": "Used when the chat link is built from the number. For a custom chat link, set its message in the URL."
+        },
+        "review_summary_fallback": {
+          "label": "Storewide review summary",
+          "info": "Enter a verified rating and count for when live review data is unavailable."
+        },
+        "social_instagram_url": {
+          "label": "Instagram profile",
+          "info": "Leave empty to hide this profile link."
+        },
+        "social_youtube_url": {
+          "label": "YouTube profile",
+          "info": "Leave empty to hide this profile link."
+        },
+        "social_strava_url": {
+          "label": "Strava profile",
+          "info": "Leave empty to hide this profile link."
+        },
+        "social_x_url": {
+          "label": "X / Twitter profile",
+          "info": "Leave empty to hide this profile link."
+        },
+        "social_facebook_url": {
+          "label": "Facebook profile",
+          "info": "Leave empty to hide this profile link."
+        }
+      },
+      "headers": {
+        "care": "Customer care",
+        "reviews": "Reviews",
+        "social": "Social profiles"
+      }
+    },
+    "seo_footer": {
+      "name": "SEO, Social Sharing & Legal Footer Defaults",
+      "settings": {
+        "default_open_graph_image": {
+          "label": "Default social share image",
+          "info": "Used when the page has no share image. The shop share image can be used next."
+        },
+        "footer_tagline": {
+          "label": "Brand tagline"
+        },
+        "business_entity_name": {
+          "label": "Registered Indian business name",
+          "info": "Use the legal name on your business registration."
+        },
+        "business_address": {
+          "label": "Office or warehouse address",
+          "info": "Use the business address approved for public display."
+        },
+        "business_gstin": {
+          "label": "GSTIN",
+          "info": "Optional. Leave empty to hide it."
+        },
+        "show_payment_icons": {
+          "label": "Show payment icons",
+          "info": "Displays the payment types enabled for this shop."
+        }
+      },
+      "headers": {
+        "sharing": "Social sharing",
+        "footer": "Footer and business details"
+      }
+    }
+  }
+}
